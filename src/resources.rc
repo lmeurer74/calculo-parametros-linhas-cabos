@@ -1,0 +1,42 @@
+/*
+ * Calculadora de Parâmetros Elétricos, Ampacidade e Curto-Circuito de Linhas e Cabos (SEP)
+ * Autor: Luciano Meurer (Engenheiro Eletricista) — lmeurer74@gmail.com
+ * Data de Desenvolvimento: Novembro/Dezembro de 2026
+ * Versão: 1.0.0
+ *
+ * Licença: GNU General Public License v3.0 (GPLv3)
+ * Este programa é um software livre; você pode redistribuí-lo e/ou modificá-lo
+ * sob os termos da Licença Pública Geral GNU conforme publicada pela Free Software
+ * Foundation, na versão 3 da Licença (https://www.gnu.org/licenses/gpl-3.0.html).
+ */
+// Declara o ícone principal ANTES do wx.rc para ser o primeiro ícone do executável no Windows Explorer
+AAAA_APP_ICON ICON "app_icon.ico"
+
+#define wxUSE_NO_MANIFEST 0
+#include "wx/msw/wx.rc"
+
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041604B0"
+        BEGIN
+            VALUE "CompanyName",      "Luciano Meurer (Engenharia Eletrica)\0"
+            VALUE "FileDescription",  "Calculadora de Parametros Eletricos, Ampacidade e Curto-Circuito de Linhas e Cabos (SEP)\0"
+            VALUE "FileVersion",      "1.0.0.0\0"
+            VALUE "InternalName",     "line_calc_gui\0"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 Luciano Meurer - Licenciado sob GNU GPLv3\0"
+            VALUE "OriginalFilename", "line_calc_gui.exe\0"
+            VALUE "ProductName",      "Calculadora de Parametros de Linhas e Cabos (SEP)\0"
+            VALUE "ProductVersion",   "1.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0416, 1200
+    END
+END

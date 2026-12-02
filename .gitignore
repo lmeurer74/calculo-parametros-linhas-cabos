@@ -1,0 +1,28 @@
+# Diretórios de compilação e objetos temporários
+build/
+build_*/
+cmake-build-*/
+*.o
+*.obj
+*.d
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.res
+
+# Executáveis soltos fora da pasta de distribuição empacotada
+*.exe
+
+# Logs e arquivos temporários de editores e ferramentas
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+Desktop.ini

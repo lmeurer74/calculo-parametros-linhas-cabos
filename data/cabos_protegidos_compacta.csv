@@ -1,0 +1,58 @@
+﻿Familia;Tipo;Classe_kV;Nome;Material;Secao_mm2;Formacao;Num_Fios;Diam_Fio_mm;Diam_Condutor_mm;Mat_Cobertura;Esp_Cobertura_mm;Diam_Externo_mm;Peso_kg_m;Rcc20_Ohm_km;GMR_mm;Alpha20_1_C;Skin_TD;Eps_Relativa;Rho_Term_Cob_Km_W;Absorcao_Solar;Ampacidade_Cat_A;Temp_Max_Op_C;Temp_Max_CC_C
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x35 mm² Al (NBR 11873);Aluminio_1350;35;7 compactado;7;2.52;6.95;XLPE;3;12.95;0.1841;0.868;2.67;0.00403;0.5;2.5;3.5;0.4;168;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x50 mm² Al (NBR 11873);Aluminio_1350;50;7 compactado;7;3.02;8.15;XLPE;3;14.15;0.2298;0.641;3.13;0.00403;0.5;2.5;3.5;0.4;202;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x70 mm² Al (NBR 11873);Aluminio_1350;70;19 compactado;19;2.17;9.7;XLPE;3;15.7;0.2987;0.443;3.72;0.00403;0.5;2.5;3.5;0.4;252;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x95 mm² Al (NBR 11873);Aluminio_1350;95;19 compactado;19;2.52;11.4;XLPE;3;17.4;0.3839;0.32;4.38;0.00403;0.5;2.5;3.5;0.4;305;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x120 mm² Al (NBR 11873);Aluminio_1350;120;19 compactado;19;2.84;12.9;XLPE;3;18.9;0.4644;0.253;4.95;0.00403;0.5;2.5;3.5;0.4;352;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x150 mm² Al (NBR 11873);Aluminio_1350;150;37 compactado;37;2.27;14.3;XLPE;3;20.3;0.5529;0.206;5.49;0.00403;0.5;2.5;3.5;0.4;400;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x185 mm² Al (NBR 11873);Aluminio_1350;185;37 compactado;37;2.52;16;XLPE;3;22;0.6681;0.164;6.14;0.00403;0.5;2.5;3.5;0.4;460;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x240 mm² Al (NBR 11873);Aluminio_1350;240;37 compactado;37;2.87;18.4;XLPE;3;24.4;0.8466;0.125;7.07;0.00403;0.5;2.5;3.5;0.4;542;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x300 mm² Al (NBR 11873);Aluminio_1350;300;61 compactado;61;2.5;20.6;XLPE;3;26.6;1.0313;0.1;7.91;0.00403;0.5;2.5;3.5;0.4;620;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x35 mm² Al (NBR 11873);Aluminio_1350;35;7 compactado;7;2.52;6.95;XLPE;4.5;15.95;0.2488;0.868;2.67;0.00403;0.5;2.5;3.5;0.4;165;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x50 mm² Al (NBR 11873);Aluminio_1350;50;7 compactado;7;3.02;8.15;XLPE;4.5;17.15;0.2999;0.641;3.13;0.00403;0.5;2.5;3.5;0.4;198;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x70 mm² Al (NBR 11873);Aluminio_1350;70;19 compactado;19;2.17;9.7;XLPE;4.5;18.7;0.3757;0.443;3.72;0.00403;0.5;2.5;3.5;0.4;247;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x95 mm² Al (NBR 11873);Aluminio_1350;95;19 compactado;19;2.52;11.4;XLPE;4.5;20.4;0.4685;0.32;4.38;0.00403;0.5;2.5;3.5;0.4;299;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x120 mm² Al (NBR 11873);Aluminio_1350;120;19 compactado;19;2.84;12.9;XLPE;4.5;21.9;0.5557;0.253;4.95;0.00403;0.5;2.5;3.5;0.4;345;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x150 mm² Al (NBR 11873);Aluminio_1350;150;37 compactado;37;2.27;14.3;XLPE;4.5;23.3;0.6505;0.206;5.49;0.00403;0.5;2.5;3.5;0.4;392;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x185 mm² Al (NBR 11873);Aluminio_1350;185;37 compactado;37;2.52;16;XLPE;4.5;25;0.7733;0.164;6.14;0.00403;0.5;2.5;3.5;0.4;451;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x240 mm² Al (NBR 11873);Aluminio_1350;240;37 compactado;37;2.87;18.4;XLPE;4.5;27.4;0.9626;0.125;7.07;0.00403;0.5;2.5;3.5;0.4;531;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x300 mm² Al (NBR 11873);Aluminio_1350;300;61 compactado;61;2.5;20.6;XLPE;4.5;29.6;1.1571;0.1;7.91;0.00403;0.5;2.5;3.5;0.4;608;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x35 mm² Al (NBR 11873);Aluminio_1350;35;7 compactado;7;2.52;6.95;XLPE;7.6;22.15;0.425;0.868;2.67;0.00403;0.5;2.5;3.5;0.4;160;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x50 mm² Al (NBR 11873);Aluminio_1350;50;7 compactado;7;3.02;8.15;XLPE;7.6;23.35;0.4872;0.641;3.13;0.00403;0.5;2.5;3.5;0.4;192;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x70 mm² Al (NBR 11873);Aluminio_1350;70;19 compactado;19;2.17;9.7;XLPE;7.6;24.9;0.5774;0.443;3.72;0.00403;0.5;2.5;3.5;0.4;239;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x95 mm² Al (NBR 11873);Aluminio_1350;95;19 compactado;19;2.52;11.4;XLPE;7.6;26.6;0.686;0.32;4.38;0.00403;0.5;2.5;3.5;0.4;290;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x120 mm² Al (NBR 11873);Aluminio_1350;120;19 compactado;19;2.84;12.9;XLPE;7.6;28.1;0.787;0.253;4.95;0.00403;0.5;2.5;3.5;0.4;334;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x150 mm² Al (NBR 11873);Aluminio_1350;150;37 compactado;37;2.27;14.3;XLPE;7.6;29.5;0.8947;0.206;5.49;0.00403;0.5;2.5;3.5;0.4;380;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x185 mm² Al (NBR 11873);Aluminio_1350;185;37 compactado;37;2.52;16;XLPE;7.6;31.2;1.0333;0.164;6.14;0.00403;0.5;2.5;3.5;0.4;437;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x240 mm² Al (NBR 11873);Aluminio_1350;240;37 compactado;37;2.87;18.4;XLPE;7.6;33.6;1.2447;0.125;7.07;0.00403;0.5;2.5;3.5;0.4;515;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x300 mm² Al (NBR 11873);Aluminio_1350;300;61 compactado;61;2.5;20.6;XLPE;7.6;35.8;1.4596;0.1;7.91;0.00403;0.5;2.5;3.5;0.4;589;90.0;250.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Aço 5/16" MR (7 fios);Aco_Galvanizado;38.30;7;7;2.64;7.92;Nenhuma;0.0;7.92;0.3050;5.4500;0.90;0.0045;0.5;1.0;0.0;0.6;65;100.0;300.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Aço 3/8" MR (7 fios);Aco_Galvanizado;51.10;7;7;3.05;9.14;Nenhuma;0.0;9.14;0.4070;3.5000;1.05;0.0045;0.5;1.0;0.0;0.6;85;100.0;300.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Alumoweld 7 No. 8;Alumoweld;58.56;7;7;3.26;9.78;Nenhuma;0.0;9.78;0.3900;1.4600;2.83;0.0036;0.5;1.0;0.0;0.5;195;90.0;200.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro CAL 105,6 MCM (AAAC 6201);Liga_Al_6201;53.52;7;7;3.12;9.36;Nenhuma;0.0;9.36;0.1469;0.7460;3.39;0.00347;0.5;1.0;0.0;0.5;220;90.0;200.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x25 mm² Al (NBR 11873);Aluminio_1350;25;7 compactado;7;2.14;5.90;XLPE;3.0;11.90;0.148;1.200;2.27;0.00403;0.5;2.5;3.5;0.4;138;90.0;250.0
+Protegido_Compacta;CP-XLPE;15;Cabo Protegido XLPE 15 kV 1x400 mm² Al (NBR 11873);Aluminio_1350;400;61 compactado;61;2.89;23.60;XLPE;3.0;29.60;1.325;0.0778;9.06;0.00403;0.5;2.5;3.5;0.4;735;90.0;250.0
+Protegido_Compacta;CP-XLPE;25;Cabo Protegido XLPE 25 kV 1x400 mm² Al (NBR 11873);Aluminio_1350;400;61 compactado;61;2.89;23.60;XLPE;4.5;32.60;1.472;0.0778;9.06;0.00403;0.5;2.5;3.5;0.4;720;90.0;250.0
+Protegido_Compacta;CP-XLPE;34.5;Cabo Protegido XLPE 34.5 kV 1x400 mm² Al (NBR 11873);Aluminio_1350;400;61 compactado;61;2.89;23.60;XLPE;7.6;38.80;1.815;0.0778;9.06;0.00403;0.5;2.5;3.5;0.4;698;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x35 mm² Cu (NBR 11873);Cobre;35;7 compactado;7;2.52;6.95;XLPE;3.0;12.95;0.402;0.524;2.67;0.00393;0.5;2.5;3.5;0.4;218;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x50 mm² Cu (NBR 11873);Cobre;50;7 compactado;7;3.02;8.15;XLPE;3.0;14.15;0.540;0.387;3.13;0.00393;0.5;2.5;3.5;0.4;262;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x70 mm² Cu (NBR 11873);Cobre;70;19 compactado;19;2.17;9.70;XLPE;3.0;15.70;0.733;0.268;3.72;0.00393;0.5;2.5;3.5;0.4;325;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x95 mm² Cu (NBR 11873);Cobre;95;19 compactado;19;2.52;11.40;XLPE;3.0;17.40;0.972;0.193;4.38;0.00393;0.5;2.5;3.5;0.4;395;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x120 mm² Cu (NBR 11873);Cobre;120;19 compactado;19;2.84;12.90;XLPE;3.0;18.90;1.207;0.153;4.95;0.00393;0.5;2.5;3.5;0.4;455;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x150 mm² Cu (NBR 11873);Cobre;150;37 compactado;37;2.27;14.30;XLPE;3.0;20.30;1.481;0.124;5.49;0.00393;0.5;2.5;3.5;0.4;518;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x185 mm² Cu (NBR 11873);Cobre;185;37 compactado;37;2.52;16.00;XLPE;3.0;22.00;1.813;0.0991;6.14;0.00393;0.5;2.5;3.5;0.4;595;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;15;Cabo Protegido XLPE 15 kV 1x240 mm² Cu (NBR 11873);Cobre;240;37 compactado;37;2.87;18.40;XLPE;3.0;24.40;2.332;0.0754;7.07;0.00393;0.5;2.5;3.5;0.4;702;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;25;Cabo Protegido XLPE 25 kV 1x50 mm² Cu (NBR 11873);Cobre;50;7 compactado;7;3.02;8.15;XLPE;4.5;17.15;0.610;0.387;3.13;0.00393;0.5;2.5;3.5;0.4;256;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;25;Cabo Protegido XLPE 25 kV 1x95 mm² Cu (NBR 11873);Cobre;95;19 compactado;19;2.52;11.40;XLPE;4.5;20.40;1.057;0.193;4.38;0.00393;0.5;2.5;3.5;0.4;386;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;25;Cabo Protegido XLPE 25 kV 1x150 mm² Cu (NBR 11873);Cobre;150;37 compactado;37;2.27;14.30;XLPE;4.5;23.30;1.579;0.124;5.49;0.00393;0.5;2.5;3.5;0.4;506;90.0;250.0
+Protegido_Compacta;CP-XLPE-CU;25;Cabo Protegido XLPE 25 kV 1x240 mm² Cu (NBR 11873);Cobre;240;37 compactado;37;2.87;18.40;XLPE;4.5;27.40;2.448;0.0754;7.07;0.00393;0.5;2.5;3.5;0.4;688;90.0;250.0
+Protegido_Compacta;CP-XLPE-CAL;15;Cabo Protegido XLPE 15 kV 1x50 mm² CAL 6201;Liga_Al_6201;50;7 compactado;7;3.02;8.15;XLPE;3.0;14.15;0.230;0.720;3.13;0.00347;0.5;2.5;3.5;0.4;190;90.0;250.0
+Protegido_Compacta;CP-XLPE-CAL;15;Cabo Protegido XLPE 15 kV 1x95 mm² CAL 6201;Liga_Al_6201;95;19 compactado;19;2.52;11.40;XLPE;3.0;17.40;0.384;0.365;4.38;0.00347;0.5;2.5;3.5;0.4;286;90.0;250.0
+Protegido_Compacta;CP-XLPE-CAL;15;Cabo Protegido XLPE 15 kV 1x150 mm² CAL 6201;Liga_Al_6201;150;37 compactado;37;2.27;14.30;XLPE;3.0;20.30;0.553;0.235;5.49;0.00347;0.5;2.5;3.5;0.4;375;90.0;250.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Aço 1/4" EHS (7 fios);Aco_Galvanizado;22.69;7;7;2.12;6.35;Nenhuma;0.0;6.35;0.1800;9.4000;0.72;0.0045;0.5;1.0;0.0;0.6;45;100.0;300.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Aço 5/16" EHS (7 fios);Aco_Galvanizado;35.45;7;7;2.64;7.92;Nenhuma;0.0;7.92;0.3050;6.0000;0.90;0.0045;0.5;1.0;0.0;0.6;65;100.0;300.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Aço 7/16" EHS (7 fios);Aco_Galvanizado;70.12;7;7;3.70;11.10;Nenhuma;0.0;11.10;0.5940;2.8500;1.27;0.0045;0.5;1.0;0.0;0.6;110;100.0;300.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Alumoweld 7 No. 9;Alumoweld;46.44;7;7;2.91;8.71;Nenhuma;0.0;8.71;0.3089;1.8440;2.52;0.0036;0.5;1.0;0.0;0.5;170;90.0;200.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Alumoweld 7 No. 6;Alumoweld;93.10;7;7;4.11;12.32;Nenhuma;0.0;12.32;0.6200;0.9200;3.57;0.0036;0.5;1.0;0.0;0.5;265;90.0;200.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro CAL 167,8 MCM (AAAC 6201);Liga_Al_6201;84.91;7;7;3.93;11.79;Nenhuma;0.0;11.79;0.2330;0.3945;4.28;0.00347;0.5;1.0;0.0;0.5;320;90.0;200.0
+Protegido_Compacta;MENSAGEIRO;0;Mensageiro Cobre Duro 50 mm² (Orla Marítima);Cobre;50.00;7;7;3.02;9.00;Nenhuma;0.0;9.00;0.4450;0.3870;3.27;0.00381;0.5;1.0;0.0;0.5;285;90.0;250.0

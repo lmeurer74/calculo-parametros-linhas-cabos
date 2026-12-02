@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wxUiEditorData data_version="15">
+  <node class="Project" base_directory="src" cpp_line_length="120">
+    <node class="wxFrame" class_name="MainFrameBase" base_file="MainFrameBase" title="Calculadora de Parâmetros Elétricos, Ampacidade e Curto-Circuito de Linhas e Cabos (SEP)" size="1140,650" minimum_size="940,560">
+      <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="rootSizer">
+        <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="headerSizer" flags="wxEXPAND" borders="wxTOP|wxLEFT|wxRIGHT" border_size="4">
+          <node class="wxButton" label="Abrir Projeto..." var_name="m_btnOpenProject" tooltip="Abre um arquivo de projeto (.seproj) salvo anteriormente para editar e recalcular (Ctrl+O)." />
+          <node class="wxButton" label="Salvar Projeto..." var_name="m_btnSaveProject" tooltip="Salva todos os parâmetros de entrada e condutores da grade em um arquivo de projeto (.seproj), sem incluir o relatório (Ctrl+S)." />
+          <node class="wxStaticText" label="Título:" var_name="m_lblProjTitle" alignment="wxALIGN_CENTER_VERTICAL" />
+          <node class="wxTextCtrl" value="Estudo de Parâmetros Elétricos, Ampacidade e Curto-Circuito" var_name="m_txtProjectTitle" tooltip="Identificação do projeto ou alimentador que sairá no cabeçalho do relatório técnico." flags="wxEXPAND" proportion="1" />
+          <node class="wxStaticText" label="Decimal:" var_name="m_lblDecSep" alignment="wxALIGN_CENTER_VERTICAL" />
+          <node class="wxChoice" contents="&quot;Padrão do Sistema (SO)&quot; &quot;Vírgula (12,34 - Brasil)&quot; &quot;Ponto (12.34 - Internacional)&quot;" selection_int="0" var_name="m_choiceDecimalSep" tooltip="Define o separador decimal exibido nas telas, grades (Ctrl+C para Excel) e no relatório técnico. Na digitação, tanto vírgula quanto ponto são aceitos automaticamente." />
+        </node>
+
+        <node class="wxNotebook" var_name="m_notebookMain" flags="wxEXPAND" proportion="1" border_size="4">
+          <!-- ABA 1: TOPOLOGIA E GRADE DE CONDUTORES -->
+          <node class="BookPage" label="1. Topologia, Bases e Grade de Condutores" var_name="m_pageTopology">
+            <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="topoPageSizer">
+              <node class="wxStaticBoxSizer" label="Parâmetros Elétricos do Sistema, Bases e Critério de Flecha" var_name="sbSystem" flags="wxEXPAND">
+                <node class="wxFlexGridSizer" cols="6" vgap="4" hgap="6" growablecols="1,3,5" var_name="fgSystem" flags="wxEXPAND">
+                  <node class="wxStaticText" label="Frequência f [Hz]:" var_name="lblFreq" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="60.0" var_name="m_txtFreq" tooltip="Frequência nominal de operação do sistema elétrico em Hz (ex: 60 ou 50 Hz). Obrigatório." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Tensão Base Vbase [kV]:" var_name="lblVbase" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="230.0" var_name="m_txtVbase" tooltip="Tensão nominal fase-fase do sistema em kV (usada para cálculo de Zbase, pu, SIL e perdas dielétricas Wd)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Potência Base Sbase [MVA]:" var_name="lblSbase" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="100.0" var_name="m_txtSbase" tooltip="Potência aparente trifásica de base em MVA (ex: 100 MVA) para conversão dos parâmetros em pu." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Comprimento Linha L [km]:" var_name="lblLength" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="80.0" var_name="m_txtLengthKm" tooltip="Extensão total da linha ou alimentador subterrâneo em quilômetros [km]." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Vão Médio Lvão [m]:" var_name="lblSpan" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="350.0" var_name="m_txtSpanM" tooltip="Comprimento médio horizontal do vão entre estruturas adjacentes em metros [m]. Usado no cálculo mecânico de flecha." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Resistiv. Solo ρ [Ω·m]:" var_name="lblEarthRho" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="100.0" var_name="m_txtEarthRho" tooltip="Resistividade elétrica homogênea do solo em Ohm.m (típico: 100 a 1000 Ohm.m)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Retorno pela Terra:" var_name="lblEarthMethod" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxChoice" contents="&quot;Dubanton / Deri (Profundidade Complexa)&quot; &quot;Carson Modificado no SI (Kersting)&quot;" selection_int="0" var_name="m_choiceEarthMethod" tooltip="Selecione Dubanton/Deri (padrão EMTP/Dommel válido para qualquer frequência) ou as Equações Modificadas de Carson de Kersting convertidas ao SI." flags="wxEXPAND" />
+
+                  <node class="wxCheckBox" label="Linha Idealmente Transposta" checked="1" var_name="m_chkTransposed" tooltip="Se marcado, aplica média aritmética das impedâncias e capacitâncias próprias/mútuas entre as 3 fases de cada circuito." alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxStaticText" label="" var_name="lblSpacer1" />
+
+                  <node class="wxCheckBox" label="Calcular Flecha Mecanicamente (pela Tração e Vão)" checked="0" var_name="m_chkAutoSag" tooltip="Se marcado, calcula automaticamente a flecha catenária de todos os cabos aéreos (usando peso do cabo, tração, vão médio, vento e gelo) e exibe o valor calculado diretamente na coluna Flecha [m]." alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxStaticText" label="" var_name="lblSpacer2" />
+                </node>
+              </node>
+
+              <node class="wxStaticBoxSizer" label="Grade de Condutores da Estrutura / Vala / Galeria (Duplo clique no Nome do Condutor abre o Catálogo)" var_name="sbGrid" flags="wxEXPAND" proportion="1">
+                <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="presetBarSizer" flags="wxEXPAND">
+                  <node class="wxStaticText" label="Topologia Exemplo:" var_name="lblPreset" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxChoice" contents="&quot;LT Aérea 230 kV Circuito Simples (2x Drake + 1 Guarda)&quot; &quot;LT Aérea Circuito Duplo Heterogêneo (2x Rail + 1x Hawk + 2 OPGW)&quot; &quot;Rede Aérea Compacta 15 kV Spacer (3 Fases Protegidas + Mensageiro)&quot; &quot;Subterrâneo 15 kV Trifólio Diretamente Enterrado (XLPE Fios Cu)&quot; &quot;Galeria Subterrânea 15 kV Formação Plana (EPR Fita Cu)&quot;" selection_int="0" var_name="m_choicePreset" tooltip="Escolha um modelo pronto de linha aérea, rede compacta ou subterrânea para preencher rapidamente a grade." proportion="1" />
+                  <node class="wxButton" label="Carregar Modelo" var_name="m_btnLoadPreset" tooltip="Substitui a grade pelo modelo selecionado e ajusta a tensão/temperatura típicas." />
+                  <node class="wxButton" label="+ Adicionar Linha" var_name="m_btnAddRow" tooltip="Adiciona um novo condutor (fase, guarda, mensageiro ou neutro) ao final da grade." />
+                  <node class="wxButton" label="Duplicar Linha" var_name="m_btnDuplicateRow" tooltip="Duplica a linha selecionada na grade." />
+                  <node class="wxButton" label="- Remover" var_name="m_btnRemoveRow" tooltip="Remove a linha atualmente selecionada na grade." />
+                  <node class="wxButton" label="Selecionar Cabo..." var_name="m_btnPickCableForRow" tooltip="Abre o catálogo de condutores para a linha selecionada na grade (mesmo efeito do duplo clique na coluna Nome do Condutor)." />
+                  <node class="wxButton" label="Visualizar Geometria..." var_name="m_btnViewGeometry" tooltip="Abre o visualizador gráfico 2D da seção transversal (torre, espaçador compacto, vala subterrânea ou galeria) e matriz de distâncias." />
+                </node>
+
+                <node class="wxGrid" rows="4" cols="19" var_name="m_gridConductors" tooltip="Dê duplo clique na coluna 'Nome do Condutor' para abrir o catálogo. Para inserção manual, escolha o Material e informe Seção, D_cond, Rcc20, Alpha20 e GMR (deixe 0 em Seção, Alpha20 ou GMR para cálculo automático)." flags="wxEXPAND" proportion="1" />
+
+                <node class="wxStaticText" label="Dica: Duplo clique em 'Nome do Condutor' abre o Catálogo. Em preenchimento manual, escolha o Material (define Alpha20 e K de curto-circuito) ou deixe 0 em Seção, Alpha20 e GMR para cálculo automático." var_name="m_lblGridHint" />
+              </node>
+            </node>
+          </node>
+
+          <!-- ABA 2: CONDIÇÕES AMBIENTAIS, AMPACIDADE E CURTO-CIRCUITO -->
+          <node class="BookPage" label="2. Condições Ambientais, Ampacidade e Curto-Circuito" var_name="m_pageThermal">
+            <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="thermalPageSizer">
+              <node class="wxStaticBoxSizer" label="Temperaturas de Projeto e Condições Climáticas (IEEE 738 / NBR 5422 / Flecha Mecânica)" var_name="sbClimate" flags="wxEXPAND">
+                <node class="wxFlexGridSizer" cols="6" vgap="8" hgap="10" growablecols="1,3,5" var_name="fgClimate" flags="wxEXPAND">
+                  <node class="wxStaticText" label="Temp. Ambiente T_amb [°C]:" var_name="lblTamb" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="30.0" var_name="m_txtAmbientTemp" tooltip="Temperatura ambiente do ar externo ou do solo na profundidade da vala em °C (ex: 25 a 35 °C)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Temp. Projeto Condutor T_op [°C]:" var_name="lblTop" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="75.0" var_name="m_txtOperatingTemp" tooltip="Temperatura máxima de operação/projeto do condutor em regime permanente [°C] (ex: 75 °C cabos nus, 90 °C XLPE/EPR)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Temp. Ar Galeria Subt. [°C]:" var_name="lblTgal" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="35.0" var_name="m_txtGalleryTemp" tooltip="Temperatura ambiente interna do ar dentro de galerias subterrâneas ou canaletas fechadas [°C]." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Velocidade do Vento [m/s]:" var_name="lblWindV" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="1.0" var_name="m_txtWindSpeed" tooltip="Velocidade do vento transversal para cálculo de resfriamento convectivo de cabos aéreos nus (IEEE 738) em m/s (0 = ar calmo)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Ângulo do Vento [graus]:" var_name="lblWindAng" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="90.0" var_name="m_txtWindAngle" tooltip="Ângulo entre a direção do vento e o eixo da linha em graus (90° = vento perpendicular à linha, condição de maior resfriamento)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Radiação Solar H [W/m²]:" var_name="lblSolar" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="1000.0" var_name="m_txtSolarRad" tooltip="Intensidade da radiação solar global incidente sobre cabos expostos ao tempo em W/m² (padrão NBR 11301 / IEEE 738 = 1000 W/m²; 0 = noite/sombra)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Altitude da Linha [m]:" var_name="lblAlt" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="500.0" var_name="m_txtAltitude" tooltip="Altitude média acima do nível do mar em metros [m]. Afeta a densidade do ar no cálculo convectivo IEEE 738." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Pressão Vento Mec. [kgf/m²]:" var_name="lblWindPress" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="45.0" var_name="m_txtWindPressure" tooltip="Pressão aerodinâmica horizontal do vento em kgf/m² utilizada no dimensionamento mecânico de cargas e flecha." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Espessura de Gelo [mm]:" var_name="lblIce" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="0.0" var_name="m_txtIceThickness" tooltip="Espessura radial de manguito de gelo sobre o condutor em mm (no Brasil adota-se 0 mm)." flags="wxEXPAND" />
+                </node>
+              </node>
+
+              <node class="wxStaticBoxSizer" label="Parâmetros Térmicos de Cabos Protegidos e Isolados Subterrâneos (ABNT NBR 11301 / IEC 60287)" var_name="sbNbr11301" flags="wxEXPAND">
+                <node class="wxFlexGridSizer" cols="6" vgap="8" hgap="10" growablecols="1,3,5" var_name="fgNbr" flags="wxEXPAND">
+                  <node class="wxStaticText" label="Resistiv. Térm. Solo [K·m/W]:" var_name="lblSoilRhoT" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="1.2" var_name="m_txtSoilThermalRho" tooltip="Resistividade térmica do solo circundante em K.m/W (típico: 0.9 solo úmido, 1.2 normal, 2.0 a 2.5 solo seco)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Diâm. Int. Eletroduto [mm]:" var_name="lblCondIn" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="125.0" var_name="m_txtConduitInnerMm" tooltip="Diâmetro interno livre do eletroduto enterrado D_d em mm (usado quando Instalação = Eletroduto Enterrado)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Diâm. Ext. Eletroduto [mm]:" var_name="lblCondOut" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="140.0" var_name="m_txtConduitOuterMm" tooltip="Diâmetro externo da parede do eletroduto enterrado D_o em mm." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="ρ Térm. Eletroduto [K·m/W]:" var_name="lblCondRho" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="6.0" var_name="m_txtConduitThermalRho" tooltip="Resistividade térmica do material da parede do eletroduto em K.m/W (PEAD = 3.5; PVC = 6.0; Fibrocimento = 2.0)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Fator Pelicular ks:" var_name="lblKs" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="1.0" var_name="m_txtKs" tooltip="Coeficiente ks da NBR 11301 Tabela 3 (padrão = 1.0 para condutores redondos encordoados/compactados; 0.435 para Milliken)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Fator Proximidade kp:" var_name="lblKp" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="1.0" var_name="m_txtKp" tooltip="Coeficiente kp da NBR 11301 Tabela 3 (padrão = 1.0 para cabos secos extrudados XLPE/EPR; 0.8 para cabos impregnados)." flags="wxEXPAND" />
+
+                  <node class="wxCheckBox" label="Fixar Temp. da Blindagem [°C]:" checked="0" var_name="m_chkCustomShieldTemp" tooltip="Se desmarcado, calcula automaticamente T_blind = T_amb + 0.75*(T_op - T_amb) conforme NBR 11301. Marque para informar valor fixo." alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="70.0" var_name="m_txtShieldTemp" tooltip="Temperatura de operação da blindagem metálica em °C (usada quando a opção ao lado está marcada)." flags="wxEXPAND" />
+
+                  <node class="wxCheckBox" label="Forçar Perdas Dielétricas Wd" checked="0" var_name="m_chkForceWd" tooltip="Pela NBR 11301 Seção 6.1, perdas dielétricas Wd são consideradas automaticamente para U0 >= 127 kV. Marque para incluí-las também em média tensão." alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxStaticText" label="" var_name="lblSpNbr1" />
+
+                  <node class="wxCheckBox" label="Sobrescrever T1, T3, T4, λ1" checked="0" var_name="m_chkOverrideThermal" tooltip="Se marcado, ignora o cálculo analítico geométrico da NBR 11301 e usa os valores manuais de T1, T3, T4 e lambda1 informados abaixo." alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxStaticText" label="" var_name="lblSpNbr2" />
+
+                  <node class="wxStaticText" label="T1 Manual [K·m/W]:" var_name="lblManT1" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="0.50" var_name="m_txtManualT1" tooltip="Resistência térmica manual da isolação T1 [K.m/W] (usado apenas se Sobrescrever estiver marcado)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="T3 Manual [K·m/W]:" var_name="lblManT3" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="0.15" var_name="m_txtManualT3" tooltip="Resistência térmica manual da capa externa T3 [K.m/W] (usado apenas se Sobrescrever estiver marcado)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="T4 Manual [K·m/W] / λ1:" var_name="lblManT4" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="manT4LambdaSizer" flags="wxEXPAND">
+                    <node class="wxTextCtrl" value="1.10" var_name="m_txtManualT4" tooltip="Resistência térmica externa manual T4 [K.m/W]." proportion="1" />
+                    <node class="wxTextCtrl" value="0.05" var_name="m_txtManualLambda1" tooltip="Fator manual de perdas na blindagem lambda1 (adimensional)." proportion="1" />
+                  </node>
+                </node>
+              </node>
+
+              <node class="wxStaticBoxSizer" label="Suportabilidade Térmica de Curto-Circuito (IEC 60724 Adiabático e IEC 60949 Não-Adiabático)" var_name="sbShortCircuit" flags="wxEXPAND">
+                <node class="wxFlexGridSizer" cols="4" vgap="8" hgap="10" growablecols="1,3" var_name="fgSC" flags="wxEXPAND">
+                  <node class="wxStaticText" label="Duração da Falta t_cc [s]:" var_name="lblFaultT" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxTextCtrl" value="0.50" var_name="m_txtFaultTime" tooltip="Tempo total de atuação da proteção / eliminação do curto-circuito em segundos [s] (típico: 0.1 a 3.0 s; padrão = 0.5 s)." flags="wxEXPAND" />
+
+                  <node class="wxStaticText" label="Escopo do Cálculo:" var_name="lblScInfoTitle" alignment="wxALIGN_CENTER_VERTICAL" />
+                  <node class="wxStaticText" label="Calcula Icc do Condutor e da Blindagem partindo de T_amb e de T_projeto (mais Icc de 1,0 s)." var_name="lblScInfoDesc" alignment="wxALIGN_CENTER_VERTICAL" />
+                </node>
+              </node>
+            </node>
+          </node>
+
+          <!-- ABA 3: RESULTADOS E RELATÓRIO COMPLETO -->
+          <node class="BookPage" label="3. Resultados Resumidos e Relatório de Engenharia" var_name="m_pageResults">
+            <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="resPageSizer">
+              <node class="wxStaticBoxSizer" label="Quadro Resumo de Parâmetros por Circuito (Sem Kron vs. Com Kron) e Capacidades por Condutor" var_name="sbResGrid" flags="wxEXPAND">
+                <node class="wxGrid" rows="2" cols="12" var_name="m_gridSummaryResults" size="-1,130" flags="wxEXPAND" />
+              </node>
+              <node class="wxStaticBoxSizer" label="Memorial de Cálculo e Relatório Técnico Completo" var_name="sbReportText" flags="wxEXPAND" proportion="1">
+                <node class="wxTextCtrl" style="wxTE_MULTILINE|wxTE_READONLY|wxHSCROLL|wxTE_RICH2" var_name="m_txtReport" flags="wxEXPAND" proportion="1" />
+              </node>
+            </node>
+          </node>
+        </node>
+
+        <!-- BARRA INFERIOR DE AÇÕES PRINCIPAIS -->
+        <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="bottomActionSizer" flags="wxEXPAND" borders="wxALL" border_size="4">
+          <node class="wxButton" label="Calcular Parâmetros e Ampacidade" var_name="m_btnCalculate" tooltip="Executa toda a modelagem eletromagnética (Sem Kron e Com Kron), térmica de ampacidade e curto-circuito, exibindo o relatório completo." />
+          <node class="wxButton" label="Catálogo de Cabos..." var_name="m_btnOpenCatalog" tooltip="Abre o gerenciador dos catálogos CSV de condutores nus, protegidos e isolados subterrâneos." />
+          <node class="wxButton" label="Exportar CSV Unificado..." var_name="m_btnExportCatalog" tooltip="Gera um arquivo CSV único consolidando todos os condutores cadastrados nas 3 famílias." />
+          <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="spacerBottom" proportion="1" />
+          <node class="wxButton" label="Copiar Relatório" var_name="m_btnCopyReport" tooltip="Copia o texto integral do relatório técnico para a área de transferência." />
+          <node class="wxButton" label="Salvar Relatório..." var_name="m_btnSaveReport" tooltip="Salva o relatório técnico completo em arquivo de texto UTF-8." />
+          <node class="wxButton" label="Sobre..." var_name="m_btnAbout" tooltip="Exibe informações da versão, autoria e repositório oficial do aplicativo." />
+          <node class="wxButton" label="Sair" var_name="m_btnExit" tooltip="Encerra o aplicativo." />
+        </node>
+      </node>
+      <node class="wxStatusBar" fields="2" var_name="m_statusBar" />
+    </node>
+
+    <!-- DIÁLOGO DE SELEÇÃO, EDIÇÃO E CADASTRO DE CONDUTORES -->
+    <node class="wxDialog" class_name="ConductorPickerDialogBase" base_file="ConductorPickerDialogBase" title="Catálogo Mestre de Condutores — Seleção, Edição e Cadastro" size="1020,630" minimum_size="820,500" style="wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER|wxMAXIMIZE_BOX">
+      <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="dlgRootSizer">
+        <!-- JANELA COM BARRA DE ROLAGEM AUTOMÁTICA PARA TELAS PEQUENAS / REDUZIDAS -->
+        <node class="wxScrolledWindow" class_access="none" scroll_rate_x="10" scroll_rate_y="10" var_name="m_scrollCatalog" flags="wxEXPAND" proportion="1">
+          <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="scrollContentSizer">
+            <!-- FILTROS DE BUSCA -->
+            <node class="wxStaticBoxSizer" label="Filtros de Pesquisa no Banco de Dados" var_name="sbFilter" flags="wxEXPAND">
+              <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="filterSizer" flags="wxEXPAND">
+                <node class="wxStaticText" label="Família:" var_name="lblFiltFam" alignment="wxALIGN_CENTER_VERTICAL" />
+                <node class="wxChoice" contents="&quot;Todas as Famílias&quot; &quot;Aéreo Nu / Guarda&quot; &quot;Protegido (Rede Compacta)&quot; &quot;Isolado Subterrâneo&quot;" selection_int="0" var_name="m_choiceFilterFamily" tooltip="Filtra os cabos por família construtiva." />
+                <node class="wxStaticText" label="Tipo:" var_name="lblFiltType" alignment="wxALIGN_CENTER_VERTICAL" />
+                <node class="wxChoice" contents="&quot;Todos&quot;" selection_int="0" var_name="m_choiceFilterType" tooltip="Filtra pelo código específico do tipo (ex: CA, CAA, CAL, EHS, OPGW, CP-XLPE, XLPE-FIOS, EPR-FITA)." />
+                <node class="wxStaticText" label="Nome contém:" var_name="lblFiltName" alignment="wxALIGN_CENTER_VERTICAL" />
+                <node class="wxTextCtrl" var_name="m_txtSearchName" tooltip="Digite parte do nome comercial, bitola AWG/kcmil ou seção em mm² (ex: Drake, 240, 15 kV, OPGW)." proportion="1" />
+                <node class="wxButton" label="Limpar Filtro" var_name="m_btnClearFilters" tooltip="Restaura os filtros para exibir todos os condutores." />
+              </node>
+            </node>
+
+            <!-- LISTA DE CONDUTORES SEMPRE VISÍVEL COM ALTURA MÍNIMA GARANTIDA -->
+            <node class="wxListCtrl" style="wxLC_REPORT|wxLC_SINGLE_SEL" size="-1,210" minimum_size="-1,185" var_name="m_listConductors" tooltip="Clique em um condutor para carregar seus dados nos campos abaixo, ou dê duplo clique para selecioná-lo imediatamente." flags="wxEXPAND" proportion="1" />
+
+            <!-- PAINEL EM ABAS COMPACTAS (6 COLUNAS SEM CORTE LATERAL) -->
+            <node class="wxNotebook" var_name="m_nbConductorProps" flags="wxEXPAND">
+              <node class="BookPage" label="1. Dados do Condutor Selecionado (Metálicos, Elétricos e Térmicos)" var_name="m_pageMetalProps">
+                <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="metalPageSizer">
+                  <node class="wxFlexGridSizer" cols="6" vgap="5" hgap="6" growablecols="1,3,5" var_name="fgEditMetal" flags="wxEXPAND">
+                    <node class="wxStaticText" label="Família:" var_name="lblEdFam" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxChoice" contents="&quot;Aéreo Nu / Guarda&quot; &quot;Protegido (Rede Compacta)&quot; &quot;Isolado Subterrâneo&quot;" selection_int="0" var_name="m_choiceEditFamily" tooltip="Define em qual dos 3 arquivos CSV do banco de dados este condutor será salvo." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Tipo / Série-kV:" var_name="lblEdType" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="typeSeriesSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="CAA" var_name="m_txtEditType" tooltip="Sigla construtiva do cabo (ex: CA, CAA, CAL, CC, EHS, AW, OPGW, CP-XLPE, XLPE-FIOS, EPR-FITA)." proportion="1" />
+                      <node class="wxTextCtrl" value="KCMIL" var_name="m_txtEditSeries" tooltip="Série dimensional (AWG, KCMIL, Métrica) ou classe de isolamento em kV (ex: 15, 25, 34.5, 8.7/15)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="Material:" var_name="lblEdMat" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxChoice" contents="&quot;Aluminio_1350&quot; &quot;ACSR_Al_Aco&quot; &quot;Liga_Al_6201&quot; &quot;Liga_Al_1120&quot; &quot;Cobre&quot; &quot;Aco_Galvanizado&quot; &quot;Alumoweld&quot; &quot;Alumoweld_Al&quot;" selection_int="1" var_name="m_choiceEditMaterial" tooltip="Material metálico principal do condutor (define resistividade, alpha20 padrão e constantes K/beta de curto-circuito)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Nome Único:" var_name="lblEdName" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" var_name="m_txtEditName" tooltip="Nome identificador único do condutor no catálogo (ex: Drake (795 kcmil ACSR 26/7)). Obrigatório." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Formação / Nº Fios:" var_name="lblEdStrand" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="strandNumSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="26/7" var_name="m_txtEditStranding" tooltip="Formação de encordoamento (ex: 7, 19, 26/7, 54/7, 37 compactado)." proportion="1" />
+                      <node class="wxTextCtrl" value="26" var_name="m_txtEditNumStrands" tooltip="Quantidade de fios metálicos condutores na coroa principal (usado no cálculo analítico de GMR quando GMR=0)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="Diâm. Fio [mm]:" var_name="lblEdDW" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditStrandDiam" tooltip="Diâmetro individual de cada fio condutor em mm. Pode deixar 0 se não constar no catálogo." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Seção Total [mm²]:" var_name="lblEdAreaT" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="100.0" var_name="m_txtEditTotalArea" tooltip="Área total da seção transversal metálica em mm²." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Seção Cond. [mm²]:" var_name="lblEdAreaC" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditCondArea" tooltip="Seção efetiva condutora em mm² (apenas alumínio em cabos CAA para curto-circuito). Pode deixar 0 para assumir igual à Seção Total." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="D_cond [mm] (0=Auto):" var_name="lblEdDc" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditCondDiam" tooltip="Diâmetro externo metálico do condutor (sem isolação) em mm. Se deixar 0, será estimado pela seção transversal." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Peso [kg/m]:" var_name="lblEdWeight" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.50" var_name="m_txtEditWeight" tooltip="Massa linear total do cabo em kg/m (para converter de kg/km, divida por 1000)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Rcc 20°C [Ω/km]:" var_name="lblEdRdc" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditRdc20" tooltip="Resistência elétrica CC a 20 °C em Ohm/km. Se deixar 0, o sistema calcula pela resistividade do material e seção condutora." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="GMR [mm] (0=Auto):" var_name="lblEdGmr" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditGmr" tooltip="Raio Médio Geométrico do condutor em mm. Pode deixar 0 caso não conste no catálogo: o aplicativo calculará analiticamente pelos fios!" flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Alpha20 / Skin T/D:" var_name="lblEdAlpha" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="alphaSkinSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="0.0" var_name="m_txtEditAlpha20" tooltip="Coeficiente térmico da resistência a 20 °C [1/°C] (0 = padrão do material)." proportion="1" />
+                      <node class="wxTextCtrl" value="0.5" var_name="m_txtEditSkinTD" tooltip="Relação espessura/diâmetro tubular T/D para efeito pelicular (0.5 maciço; 0 = automático)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="Ampac. Cat. [A]:" var_name="lblEdAmp" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditAmpacity" tooltip="Ampacidade nominal informativa do catálogo do fabricante em Ampères [A] (pode deixar 0)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="T_op / T_cc [°C]:" var_name="lblEdTopMax" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="tempMaxSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="75.0" var_name="m_txtEditMaxOpTemp" tooltip="Temperatura máxima contínua nominal [°C] (ex: 75 °C nu, 90 °C XLPE/EPR)." proportion="1" />
+                      <node class="wxTextCtrl" value="200.0" var_name="m_txtEditMaxCCTemp" tooltip="Temperatura máxima admissível no curto-circuito [°C] (ex: 200 °C nu, 250 °C XLPE/EPR)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="Emissiv. / Abs.Sol:" var_name="lblEdEmiss" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="emissAbsSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="0.50" var_name="m_txtEditEmissivity" tooltip="Emissividade térmica superficial (0.2 cabo novo brilhante a 0.9 oxidado/polímero; padrão 0.50)." proportion="1" />
+                      <node class="wxTextCtrl" value="0.50" var_name="m_txtEditSolarAbs" tooltip="Coeficiente de absorção solar sigma (0.4 XLPE/PE cinza, 0.5 Al, 0.6 PVC)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="D_ext Total [mm]:" var_name="lblEdDe" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditOverallDiam" tooltip="Diâmetro externo total do cabo D_e [mm]. Pode deixar 0 para que o aplicativo calcule somando todas as camadas!" flags="wxEXPAND" />
+                  </node>
+                </node>
+              </node>
+
+              <node class="BookPage" label="2. Camadas Poliméricas e Blindagem Metálica (Protegidos / Subterrâneos)" var_name="m_pageInsulProps">
+                <node class="wxBoxSizer" orientation="wxVERTICAL" var_name="insulPageSizer">
+                  <node class="wxFlexGridSizer" cols="6" vgap="6" hgap="8" growablecols="1,3,5" var_name="fgEditInsul" flags="wxEXPAND">
+                    <node class="wxStaticText" label="Mat. Isol./Cob.:" var_name="lblEdInsMat" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxChoice" contents="&quot;Nenhuma&quot; &quot;XLPE&quot; &quot;EPR&quot; &quot;PEAD&quot; &quot;PVC&quot;" selection_int="0" var_name="m_choiceEditInsulMat" tooltip="Material dielétrico da cobertura protetora (rede compacta) ou isolação primária (cabo subterrâneo)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Esp. Isol./Cob [mm]:" var_name="lblEdInsThk" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditInsulThick" tooltip="Espessura nominal da cobertura protetora ou isolação plena em mm (ex: 3.0 mm protegido 15 kV; 4.5 mm XLPE 15 kV)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Semic. Int/Ext [mm]:" var_name="lblEdSemi" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="semiSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="0.0" var_name="m_txtEditSemiIn" tooltip="Espessura da camada semicondutora interna sobre o condutor [mm] (ex: 0.5 mm)." proportion="1" />
+                      <node class="wxTextCtrl" value="0.0" var_name="m_txtEditSemiOut" tooltip="Espessura da camada semicondutora externa sobre a isolação [mm] (ex: 0.6 mm)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="D_isol [mm] (0=Auto):" var_name="lblEdDi" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditDiamOverInsul" tooltip="Diâmetro externo sobre a isolação/semicondutora D_i [mm]. Pode deixar 0 para calcular automaticamente pelas espessuras!" flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="ε_r / tan δ:" var_name="lblEdEps" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="epsSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="2.5" var_name="m_txtEditEpsR" tooltip="Permissividade relativa do isolante (XLPE = 2.3 a 2.5; EPR = 2.8 a 3.0)." proportion="1" />
+                      <node class="wxTextCtrl" value="0.001" var_name="m_txtEditTanDelta" tooltip="Fator de perdas dielétricas tan(delta) (XLPE = 0.001; EPR = 0.004)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="ρ Térm. Isol [K·m/W]:" var_name="lblEdRhoI" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="3.5" var_name="m_txtEditRhoInsul" tooltip="Resistividade térmica da isolação/cobertura (NBR 11301 Tab. 5: XLPE/EPR/PE = 3.5; PVC = 5.0 a 6.0 K.m/W)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Tipo Blindagem:" var_name="lblEdShType" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxChoice" contents="&quot;Nenhuma&quot; &quot;Fios Concêntricos&quot; &quot;Fita Metálica&quot;" selection_int="0" var_name="m_choiceEditShieldType" tooltip="Tipo construtivo da blindagem metálica aterrada em cabos subterrâneos." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Mat. Blindagem:" var_name="lblEdShMat" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxChoice" contents="&quot;Cobre&quot; &quot;Aluminio_1350&quot; &quot;Chumbo&quot;" selection_int="0" var_name="m_choiceEditShieldMat" tooltip="Material metálico dos fios ou da fita de blindagem (geralmente Cobre recozido)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Nº Fios Blind. (k):" var_name="lblEdShK" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0" var_name="m_txtEditNumShieldWires" tooltip="Quantidade k de fios helicoidais na blindagem concêntrica (usado quando Tipo Blindagem = Fios Concêntricos)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Diâm. Fio Blind [mm]:" var_name="lblEdShDs" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="0.0" var_name="m_txtEditShieldWireDiam" tooltip="Diâmetro d_s de cada fio da blindagem concêntrica em mm (ex: 1.0 mm)." flags="wxEXPAND" />
+
+                    <node class="wxStaticText" label="Fita T [mm] / Sob.%:" var_name="lblEdTape" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="tapeSizer" flags="wxEXPAND">
+                      <node class="wxTextCtrl" value="0.0" var_name="m_txtEditTapeThick" tooltip="Espessura T da fita metálica de blindagem em mm (ex: 0.127 mm = 5 mils)." proportion="1" />
+                      <node class="wxTextCtrl" value="15.0" var_name="m_txtEditTapeOverlap" tooltip="Sobreposição helicoidal da fita metálica em % (padrão = 15%)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="Capa Ext. / Esp [mm]:" var_name="lblEdJack" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="jackSizer" flags="wxEXPAND">
+                      <node class="wxChoice" contents="&quot;PE&quot; &quot;PVC&quot; &quot;XLPE&quot;" selection_int="0" var_name="m_choiceEditJacketMat" tooltip="Material da capa externa de proteção mecânica (define limite térmico de curto-circuito da blindagem: PE=150°C, PVC=200°C, XLPE=250°C)." proportion="1" />
+                      <node class="wxTextCtrl" value="0.0" var_name="m_txtEditJacketThick" tooltip="Espessura nominal da cobertura externa t_3 em mm (ex: 2.2 mm)." proportion="1" />
+                    </node>
+
+                    <node class="wxStaticText" label="ρ Térm. Capa [K·m/W]:" var_name="lblEdRhoJ" alignment="wxALIGN_CENTER_VERTICAL" />
+                    <node class="wxTextCtrl" value="3.5" var_name="m_txtEditRhoJacket" tooltip="Resistividade térmica da capa externa (PE = 3.5; PVC = 5.0 K.m/W)." flags="wxEXPAND" />
+                  </node>
+                </node>
+              </node>
+            </node>
+          </node>
+        </node>
+
+        <!-- BOTÕES DE AÇÃO DO DIÁLOGO FIXOS NO RODAPÉ -->
+        <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="dlgBtnSizer" flags="wxEXPAND" borders="wxALL" border_size="6">
+          <node class="wxButton" label="Salvar / Atualizar no Banco de Dados CSV" var_name="m_btnSaveToDb" tooltip="Atualiza o condutor existente (com confirmação) ou cadastra um novo condutor no respectivo catálogo CSV." />
+          <node class="wxButton" label="Limpar p/ Novo Cadastro" var_name="m_btnClearFields" tooltip="Limpa os campos para digitar um novo cabo do zero." />
+          <node class="wxBoxSizer" orientation="wxHORIZONTAL" var_name="dlgSpacer" proportion="1" />
+          <node class="wxButton" id="wxID_OK" label="OK (Selecionar Condutor)" default="1" var_name="m_btnOk" tooltip="Repassa os valores acima para a linha da grade principal." />
+          <node class="wxButton" id="wxID_CANCEL" label="Cancelar" var_name="m_btnCancel" />
+        </node>
+      </node>
+    </node>
+  </node>
+</wxUiEditorData>
