@@ -1,4 +1,8 @@
-# Calculadora de Parâmetros Elétricos, Ampacidade e Curto-Circuito de Linhas e Cabos (SEP)
+<p align="center">
+  <img src="assets/logo.png" alt="Logo - Calculadora de Parâmetros Elétricos de Linhas e Cabos (SEP)" width="150">
+</p>
+
+<h1 align="center">Calculadora de Parâmetros Elétricos, Ampacidade e Curto-Circuito de Linhas e Cabos (SEP)</h1>
 
 Aplicação desktop nativa em C++17 para engenharia de Sistemas Elétricos de Potência (SEP), voltada ao cálculo de parâmetros elétricos longitudinais e transversais, redução matricial de Kron, componentes simétricas, acoplamento mútuo entre circuitos, quadripolos distribuídos ABCD, ampacidade térmica em regime permanente e suportabilidade térmica de curto-circuito em linhas aéreas convencionais, redes compactas protegidas e cabos isolados subterrâneos.
 
