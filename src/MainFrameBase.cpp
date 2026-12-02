@@ -19,6 +19,7 @@
 // clang-format off
 
 #include <wx/panel.h>
+#include <wx/scrolwin.h>
 #include <wx/sizer.h>
 #include <wx/statbox.h>
 
@@ -30,35 +31,43 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
 
     if (!wxFrame::Create(parent, id, title, pos, size, style, name))
         return false;
-    SetMinSize(wxSize(940, 560));
+    SetMinSize(FromDIP(wxSize(520, 360)));
+
+    auto* frameOuterSizer = new wxBoxSizer(wxVERTICAL);
+
+    auto* m_scrollMain = new wxScrolled<wxPanel>(this, wxID_ANY, wxDefaultPosition, wxDefaultSize,
+        wxHSCROLL | wxVSCROLL | wxTAB_TRAVERSAL);
+    m_scrollMain->SetScrollRate(FromDIP(12), FromDIP(12));
+    frameOuterSizer->Add(m_scrollMain, wxSizerFlags(1).Expand());
 
     auto* rootSizer = new wxBoxSizer(wxVERTICAL);
 
     auto* headerSizer = new wxBoxSizer(wxHORIZONTAL);
 
-    m_btnOpenProject = new wxButton(this, wxID_ANY, "Abrir Projeto...");
+    m_btnOpenProject = new wxButton(m_scrollMain, wxID_ANY, "Abrir Projeto...");
     m_btnOpenProject->SetToolTip(
     "Abre um arquivo de projeto (.seproj) salvo anteriormente para editar e recalcular (Ctrl+O).");
     headerSizer->Add(m_btnOpenProject, wxSizerFlags().Border(wxALL));
 
-    m_btnSaveProject = new wxButton(this, wxID_ANY, "Salvar Projeto...");
+    m_btnSaveProject = new wxButton(m_scrollMain, wxID_ANY, "Salvar Projeto...");
     m_btnSaveProject->SetToolTip(
     wxString::FromUTF8("Salva todos os parâmetros de entrada e condutores da grade em um arquivo de projeto (.seproj), sem incluir o relatório (Ctrl+S)."));
     headerSizer->Add(m_btnSaveProject, wxSizerFlags().Border(wxALL));
 
-    m_lblProjTitle = new wxStaticText(this, wxID_ANY, wxString::FromUTF8("Título:"));
+    m_lblProjTitle = new wxStaticText(m_scrollMain, wxID_ANY, wxString::FromUTF8("Título:"));
     headerSizer->Add(m_lblProjTitle, wxSizerFlags().Center().Border(wxALL));
 
-    m_txtProjectTitle = new wxTextCtrl(this, wxID_ANY,
-        wxString::FromUTF8("Estudo de Parâmetros Elétricos, Ampacidade e Curto-Circuito"));
+    m_txtProjectTitle = new wxTextCtrl(m_scrollMain, wxID_ANY,
+        wxString::FromUTF8("Estudo de Parâmetros Elétricos, Ampacidade e Curto-Circuito"),
+        wxDefaultPosition, FromDIP(wxSize(180, -1)));
     m_txtProjectTitle->SetToolTip(
     wxString::FromUTF8("Identificação do projeto ou alimentador que sairá no cabeçalho do relatório técnico."));
     headerSizer->Add(m_txtProjectTitle, wxSizerFlags(1).Expand().Border(wxALL));
 
-    m_lblDecSep = new wxStaticText(this, wxID_ANY, "Decimal:");
+    m_lblDecSep = new wxStaticText(m_scrollMain, wxID_ANY, "Decimal:");
     headerSizer->Add(m_lblDecSep, wxSizerFlags().Center().Border(wxALL));
 
-    m_choiceDecimalSep = new wxChoice(this, wxID_ANY);
+    m_choiceDecimalSep = new wxChoice(m_scrollMain, wxID_ANY);
     m_choiceDecimalSep->Append(wxString::FromUTF8("Padrão do Sistema (SO)"));
     m_choiceDecimalSep->Append(wxString::FromUTF8("Vírgula (12,34 - Brasil)"));
     m_choiceDecimalSep->Append("Ponto (12.34 - Internacional)");
@@ -69,7 +78,7 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
 
     rootSizer->Add(headerSizer, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT|wxTOP, FromDIP(wxSize(4, -1)).x));
 
-    m_notebookMain = new wxNotebook(this, wxID_ANY);
+    m_notebookMain = new wxNotebook(m_scrollMain, wxID_ANY);
     rootSizer->Add(m_notebookMain, wxSizerFlags(1).Expand().Border(wxALL, FromDIP(wxSize(4, -1)).x));
 
     auto* m_pageTopology = new wxPanel(m_notebookMain, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
@@ -80,63 +89,75 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     auto* sbSystem = new wxStaticBoxSizer(wxVERTICAL, m_pageTopology,
         wxString::FromUTF8("Parâmetros Elétricos do Sistema, Bases e Critério de Flecha"));
 
-    auto* fgSystem = new wxFlexGridSizer(6, 4, 6);
+    const wxSize numBoxSize = FromDIP(wxSize(90, -1));
+
+    auto* fgSystem = new wxFlexGridSizer(6, FromDIP(2), FromDIP(2));
     {
-        fgSystem->AddGrowableCol(1);
-        fgSystem->AddGrowableCol(3);
-        fgSystem->AddGrowableCol(5);
+        fgSystem->AddGrowableCol(1, 1);
+        fgSystem->AddGrowableCol(3, 1);
+        fgSystem->AddGrowableCol(5, 1);
     }
 
     lblFreq = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Frequência f [Hz]:"));
-    fgSystem->Add(lblFreq, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblFreq, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtFreq = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "60.0");
+    m_txtFreq = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "60.0", wxDefaultPosition, numBoxSize);
+    m_txtFreq->SetMinSize(numBoxSize);
     m_txtFreq->SetToolTip(
     wxString::FromUTF8("Frequência nominal de operação do sistema elétrico em Hz (ex: 60 ou 50 Hz). Obrigatório."));
-    fgSystem->Add(m_txtFreq, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtFreq, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblVbase = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Tensão Base Vbase [kV]:"));
-    fgSystem->Add(lblVbase, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblVbase, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtVbase = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "230.0");
+    m_txtVbase = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "230.0", wxDefaultPosition, numBoxSize);
+    m_txtVbase->SetMinSize(numBoxSize);
     m_txtVbase->SetToolTip(
     wxString::FromUTF8("Tensão nominal fase-fase do sistema em kV (usada para cálculo de Zbase, pu, SIL e perdas dielétricas Wd)."));
-    fgSystem->Add(m_txtVbase, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtVbase, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblSbase = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Potência Base Sbase [MVA]:"));
-    fgSystem->Add(lblSbase, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblSbase, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtSbase = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "100.0");
+    m_txtSbase = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "100.0", wxDefaultPosition, numBoxSize);
+    m_txtSbase->SetMinSize(numBoxSize);
     m_txtSbase->SetToolTip(
     wxString::FromUTF8("Potência aparente trifásica de base em MVA (ex: 100 MVA) para conversão dos parâmetros em pu."));
-    fgSystem->Add(m_txtSbase, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtSbase, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
 
     lblLength = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, "Comprimento Linha L [km]:");
-    fgSystem->Add(lblLength, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblLength, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtLengthKm = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "80.0");
+    m_txtLengthKm = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "80.0", wxDefaultPosition, numBoxSize);
+    m_txtLengthKm->SetMinSize(numBoxSize);
     m_txtLengthKm->SetToolTip(
     wxString::FromUTF8("Extensão total da linha ou alimentador subterrâneo em quilômetros [km]."));
-    fgSystem->Add(m_txtLengthKm, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtLengthKm, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblSpan = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Vão Médio Lvão [m]:"));
-    fgSystem->Add(lblSpan, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblSpan, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtSpanM = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "350.0");
+    m_txtSpanM = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "350.0", wxDefaultPosition, numBoxSize);
+    m_txtSpanM->SetMinSize(numBoxSize);
     m_txtSpanM->SetToolTip(
     wxString::FromUTF8("Comprimento médio horizontal do vão entre estruturas adjacentes em metros [m]. Usado no cálculo mecânico de flecha."));
-    fgSystem->Add(m_txtSpanM, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtSpanM, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblEarthRho = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Resistiv. Solo ρ [Ω·m]:"));
-    fgSystem->Add(lblEarthRho, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSystem->Add(lblEarthRho, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)));
 
-    m_txtEarthRho = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "100.0");
+    m_txtEarthRho = new wxTextCtrl(sbSystem->GetStaticBox(), wxID_ANY, "100.0", wxDefaultPosition, numBoxSize);
+    m_txtEarthRho->SetMinSize(numBoxSize);
     m_txtEarthRho->SetToolTip(
     wxString::FromUTF8("Resistividade elétrica homogênea do solo em Ohm.m (típico: 100 a 1000 Ohm.m)."));
-    fgSystem->Add(m_txtEarthRho, wxSizerFlags().Expand().Border(wxALL));
+    fgSystem->Add(m_txtEarthRho, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
+
+    sbSystem->Add(fgSystem, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT|wxTOP, FromDIP(4)));
+
+    auto* earthOptionsSizer = new wxBoxSizer(wxHORIZONTAL);
 
     lblEarthMethod = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, "Retorno pela Terra:");
-    fgSystem->Add(lblEarthMethod, wxSizerFlags().CenterVertical().Border(wxALL));
+    earthOptionsSizer->Add(lblEarthMethod, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
     m_choiceEarthMethod = new wxChoice(sbSystem->GetStaticBox(), wxID_ANY);
     m_choiceEarthMethod->Append("Dubanton / Deri (Profundidade Complexa)");
@@ -144,27 +165,21 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     m_choiceEarthMethod->SetSelection(0);
     m_choiceEarthMethod->SetToolTip(
     wxString::FromUTF8("Selecione Dubanton/Deri (padrão EMTP/Dommel válido para qualquer frequência) ou as Equações Modificadas de Carson de Kersting convertidas ao SI."));
-    fgSystem->Add(m_choiceEarthMethod, wxSizerFlags().Expand().Border(wxALL));
+    earthOptionsSizer->Add(m_choiceEarthMethod, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(16)));
 
     m_chkTransposed = new wxCheckBox(sbSystem->GetStaticBox(), wxID_ANY, "Linha Idealmente Transposta");
     m_chkTransposed->SetValue(true);
     m_chkTransposed->SetToolTip(
     wxString::FromUTF8("Se marcado, aplica média aritmética das impedâncias e capacitâncias próprias/mútuas entre as 3 fases de cada circuito."));
-    fgSystem->Add(m_chkTransposed, wxSizerFlags().CenterVertical().Border(wxALL));
-
-    lblSpacer1 = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxEmptyString);
-    fgSystem->Add(lblSpacer1, wxSizerFlags().Border(wxALL));
+    earthOptionsSizer->Add(m_chkTransposed, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(16)));
 
     m_chkAutoSag = new wxCheckBox(sbSystem->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Calcular Flecha Mecanicamente (pela Tração e Vão)"));
     m_chkAutoSag->SetToolTip(
     wxString::FromUTF8("Se marcado, calcula automaticamente a flecha catenária de todos os cabos aéreos (usando peso do cabo, tração, vão médio, vento e gelo) e exibe o valor calculado diretamente na coluna Flecha [m]."));
-    fgSystem->Add(m_chkAutoSag, wxSizerFlags().CenterVertical().Border(wxALL));
+    earthOptionsSizer->Add(m_chkAutoSag, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    lblSpacer2 = new wxStaticText(sbSystem->GetStaticBox(), wxID_ANY, wxEmptyString);
-    fgSystem->Add(lblSpacer2, wxSizerFlags().Border(wxALL));
-
-    sbSystem->Add(fgSystem, wxSizerFlags().Expand().Border(wxALL));
+    sbSystem->Add(earthOptionsSizer, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT|wxBOTTOM, FromDIP(4)));
 
     topoPageSizer->Add(sbSystem, wxSizerFlags().Expand().Border(wxALL));
 
@@ -176,7 +191,8 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     lblPreset = new wxStaticText(sbGrid->GetStaticBox(), wxID_ANY, "Topologia Exemplo:");
     presetBarSizer->Add(lblPreset, wxSizerFlags().Center().Border(wxALL));
 
-    m_choicePreset = new wxChoice(sbGrid->GetStaticBox(), wxID_ANY);
+    m_choicePreset = new wxChoice(sbGrid->GetStaticBox(), wxID_ANY, wxDefaultPosition, FromDIP(wxSize(180, -1)));
+    m_choicePreset->SetMinSize(FromDIP(wxSize(180, -1)));
     m_choicePreset->Append(wxString::FromUTF8("LT Aérea 230 kV Circuito Simples (2x Drake + 1 Guarda)"));
     m_choicePreset->Append(wxString::FromUTF8("LT Aérea Circuito Duplo Heterogêneo (2x Rail + 1x Hawk + 2 OPGW)"));
     m_choicePreset->Append(wxString::FromUTF8("Rede Aérea Compacta 15 kV Spacer (3 Fases Protegidas + Mensageiro)"));
@@ -217,6 +233,7 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     sbGrid->Add(presetBarSizer, wxSizerFlags().Expand().Border(wxALL));
 
     m_gridConductors = new wxGrid(sbGrid->GetStaticBox(), wxID_ANY);
+    m_gridConductors->SetMinSize(FromDIP(wxSize(450, 175)));
     {
         m_gridConductors->CreateGrid(4, 19);
         m_gridConductors->EnableDragGridSize(false);
@@ -247,243 +264,270 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     auto* sbClimate = new wxStaticBoxSizer(wxVERTICAL, m_pageThermal,
         wxString::FromUTF8("Temperaturas de Projeto e Condições Climáticas (IEEE 738 / NBR 5422 / Flecha Mecânica)"));
 
-    auto* fgClimate = new wxFlexGridSizer(6, 8, 10);
+    auto* fgClimate = new wxFlexGridSizer(6, FromDIP(4), FromDIP(4));
     {
-        fgClimate->AddGrowableCol(1);
-        fgClimate->AddGrowableCol(3);
-        fgClimate->AddGrowableCol(5);
+        fgClimate->AddGrowableCol(1, 1);
+        fgClimate->AddGrowableCol(3, 1);
+        fgClimate->AddGrowableCol(5, 1);
     }
 
     lblTamb = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Temp. Ambiente T_amb [°C]:"));
-    fgClimate->Add(lblTamb, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblTamb, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtAmbientTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "30.0");
+    m_txtAmbientTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "30.0", wxDefaultPosition, numBoxSize);
+    m_txtAmbientTemp->SetMinSize(numBoxSize);
     m_txtAmbientTemp->SetToolTip(
     wxString::FromUTF8("Temperatura ambiente do ar externo ou do solo na profundidade da vala em °C (ex: 25 a 35 °C)."));
-    fgClimate->Add(m_txtAmbientTemp, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtAmbientTemp, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblTop = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Temp. Projeto Condutor T_op [°C]:"));
-    fgClimate->Add(lblTop, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblTop, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtOperatingTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "75.0");
+    m_txtOperatingTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "75.0", wxDefaultPosition, numBoxSize);
+    m_txtOperatingTemp->SetMinSize(numBoxSize);
     m_txtOperatingTemp->SetToolTip(
     wxString::FromUTF8("Temperatura máxima de operação/projeto do condutor em regime permanente [°C] (ex: 75 °C cabos nus, 90 °C XLPE/EPR)."));
-    fgClimate->Add(m_txtOperatingTemp, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtOperatingTemp, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblTgal = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Temp. Ar Galeria Subt. [°C]:"));
-    fgClimate->Add(lblTgal, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblTgal, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtGalleryTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "35.0");
+    m_txtGalleryTemp = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "35.0", wxDefaultPosition, numBoxSize);
+    m_txtGalleryTemp->SetMinSize(numBoxSize);
     m_txtGalleryTemp->SetToolTip(
     wxString::FromUTF8("Temperatura ambiente interna do ar dentro de galerias subterrâneas ou canaletas fechadas [°C]."));
-    fgClimate->Add(m_txtGalleryTemp, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtGalleryTemp, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
 
     lblWindV = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, "Velocidade do Vento [m/s]:");
-    fgClimate->Add(lblWindV, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblWindV, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtWindSpeed = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "1.0");
+    m_txtWindSpeed = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "1.0", wxDefaultPosition, numBoxSize);
+    m_txtWindSpeed->SetMinSize(numBoxSize);
     m_txtWindSpeed->SetToolTip(
     wxString::FromUTF8("Velocidade do vento transversal para cálculo de resfriamento convectivo de cabos aéreos nus (IEEE 738) em m/s (0 = ar calmo)."));
-    fgClimate->Add(m_txtWindSpeed, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtWindSpeed, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblWindAng = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Ângulo do Vento [graus]:"));
-    fgClimate->Add(lblWindAng, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblWindAng, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtWindAngle = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "90.0");
+    m_txtWindAngle = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "90.0", wxDefaultPosition, numBoxSize);
+    m_txtWindAngle->SetMinSize(numBoxSize);
     m_txtWindAngle->SetToolTip(
     wxString::FromUTF8("Ângulo entre a direção do vento e o eixo da linha em graus (90° = vento perpendicular à linha, condição de maior resfriamento)."));
-    fgClimate->Add(m_txtWindAngle, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtWindAngle, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblSolar = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, wxString::FromUTF8("Radiação Solar H [W/m²]:"));
-    fgClimate->Add(lblSolar, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblSolar, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtSolarRad = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "1000.0");
+    m_txtSolarRad = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "1000.0", wxDefaultPosition, numBoxSize);
+    m_txtSolarRad->SetMinSize(numBoxSize);
     m_txtSolarRad->SetToolTip(
     wxString::FromUTF8("Intensidade da radiação solar global incidente sobre cabos expostos ao tempo em W/m² (padrão NBR 11301 / IEEE 738 = 1000 W/m²; 0 = noite/sombra)."));
-    fgClimate->Add(m_txtSolarRad, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtSolarRad, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
 
     lblAlt = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, "Altitude da Linha [m]:");
-    fgClimate->Add(lblAlt, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblAlt, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtAltitude = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "500.0");
+    m_txtAltitude = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "500.0", wxDefaultPosition, numBoxSize);
+    m_txtAltitude->SetMinSize(numBoxSize);
     m_txtAltitude->SetToolTip(
     wxString::FromUTF8("Altitude média acima do nível do mar em metros [m]. Afeta a densidade do ar no cálculo convectivo IEEE 738."));
-    fgClimate->Add(m_txtAltitude, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtAltitude, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblWindPress = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Pressão Vento Mec. [kgf/m²]:"));
-    fgClimate->Add(lblWindPress, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblWindPress, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtWindPressure = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "45.0");
+    m_txtWindPressure = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "45.0", wxDefaultPosition, numBoxSize);
+    m_txtWindPressure->SetMinSize(numBoxSize);
     m_txtWindPressure->SetToolTip(
     wxString::FromUTF8("Pressão aerodinâmica horizontal do vento em kgf/m² utilizada no dimensionamento mecânico de cargas e flecha."));
-    fgClimate->Add(m_txtWindPressure, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtWindPressure, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblIce = new wxStaticText(sbClimate->GetStaticBox(), wxID_ANY, "Espessura de Gelo [mm]:");
-    fgClimate->Add(lblIce, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgClimate->Add(lblIce, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtIceThickness = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "0.0");
+    m_txtIceThickness = new wxTextCtrl(sbClimate->GetStaticBox(), wxID_ANY, "0.0", wxDefaultPosition, numBoxSize);
+    m_txtIceThickness->SetMinSize(numBoxSize);
     m_txtIceThickness->SetToolTip(
     "Espessura radial de manguito de gelo sobre o condutor em mm (no Brasil adota-se 0 mm).");
-    fgClimate->Add(m_txtIceThickness, wxSizerFlags().Expand().Border(wxALL));
+    fgClimate->Add(m_txtIceThickness, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
 
-    sbClimate->Add(fgClimate, wxSizerFlags().Expand().Border(wxALL));
+    sbClimate->Add(fgClimate, wxSizerFlags().Expand().Border(wxALL, FromDIP(4)));
 
     thermalPageSizer->Add(sbClimate, wxSizerFlags().Expand().Border(wxALL));
 
     auto* sbNbr11301 = new wxStaticBoxSizer(wxVERTICAL, m_pageThermal,
         wxString::FromUTF8("Parâmetros Térmicos de Cabos Protegidos e Isolados Subterrâneos (ABNT NBR 11301 / IEC 60287)"));
 
-    auto* fgNbr = new wxFlexGridSizer(6, 8, 10);
+    auto* fgNbr = new wxFlexGridSizer(6, FromDIP(4), FromDIP(4));
     {
-        fgNbr->AddGrowableCol(1);
-        fgNbr->AddGrowableCol(3);
-        fgNbr->AddGrowableCol(5);
+        fgNbr->AddGrowableCol(1, 1);
+        fgNbr->AddGrowableCol(3, 1);
+        fgNbr->AddGrowableCol(5, 1);
     }
 
     lblSoilRhoT = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Resistiv. Térm. Solo [K·m/W]:"));
-    fgNbr->Add(lblSoilRhoT, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblSoilRhoT, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtSoilThermalRho = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.2");
+    m_txtSoilThermalRho = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.2", wxDefaultPosition, numBoxSize);
+    m_txtSoilThermalRho->SetMinSize(numBoxSize);
     m_txtSoilThermalRho->SetToolTip(
     wxString::FromUTF8("Resistividade térmica do solo circundante em K.m/W (típico: 0.9 solo úmido, 1.2 normal, 2.0 a 2.5 solo seco)."));
-    fgNbr->Add(m_txtSoilThermalRho, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtSoilThermalRho, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblCondIn = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Diâm. Int. Eletroduto [mm]:"));
-    fgNbr->Add(lblCondIn, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblCondIn, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtConduitInnerMm = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "125.0");
+    m_txtConduitInnerMm = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "125.0", wxDefaultPosition, numBoxSize);
+    m_txtConduitInnerMm->SetMinSize(numBoxSize);
     m_txtConduitInnerMm->SetToolTip(
     wxString::FromUTF8("Diâmetro interno livre do eletroduto enterrado D_d em mm (usado quando Instalação = Eletroduto Enterrado)."));
-    fgNbr->Add(m_txtConduitInnerMm, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtConduitInnerMm, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblCondOut = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Diâm. Ext. Eletroduto [mm]:"));
-    fgNbr->Add(lblCondOut, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblCondOut, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtConduitOuterMm = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "140.0");
+    m_txtConduitOuterMm = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "140.0", wxDefaultPosition, numBoxSize);
+    m_txtConduitOuterMm->SetMinSize(numBoxSize);
     m_txtConduitOuterMm->SetToolTip(wxString::FromUTF8("Diâmetro externo da parede do eletroduto enterrado D_o em mm."));
-    fgNbr->Add(m_txtConduitOuterMm, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtConduitOuterMm, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
 
     lblCondRho = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("ρ Térm. Eletroduto [K·m/W]:"));
-    fgNbr->Add(lblCondRho, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblCondRho, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtConduitThermalRho = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "6.0");
+    m_txtConduitThermalRho = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "6.0", wxDefaultPosition, numBoxSize);
+    m_txtConduitThermalRho->SetMinSize(numBoxSize);
     m_txtConduitThermalRho->SetToolTip(
     wxString::FromUTF8("Resistividade térmica do material da parede do eletroduto em K.m/W (PEAD = 3.5; PVC = 6.0; Fibrocimento = 2.0)."));
-    fgNbr->Add(m_txtConduitThermalRho, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtConduitThermalRho, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblKs = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, "Fator Pelicular ks:");
-    fgNbr->Add(lblKs, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblKs, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtKs = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.0");
+    m_txtKs = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.0", wxDefaultPosition, numBoxSize);
+    m_txtKs->SetMinSize(numBoxSize);
     m_txtKs->SetToolTip(
     wxString::FromUTF8("Coeficiente ks da NBR 11301 Tabela 3 (padrão = 1.0 para condutores redondos encordoados/compactados; 0.435 para Milliken)."));
-    fgNbr->Add(m_txtKs, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtKs, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblKp = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, "Fator Proximidade kp:");
-    fgNbr->Add(lblKp, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbr->Add(lblKp, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtKp = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.0");
+    m_txtKp = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.0", wxDefaultPosition, numBoxSize);
+    m_txtKp->SetMinSize(numBoxSize);
     m_txtKp->SetToolTip(
     wxString::FromUTF8("Coeficiente kp da NBR 11301 Tabela 3 (padrão = 1.0 para cabos secos extrudados XLPE/EPR; 0.8 para cabos impregnados)."));
-    fgNbr->Add(m_txtKp, wxSizerFlags().Expand().Border(wxALL));
+    fgNbr->Add(m_txtKp, wxSizerFlags().Expand().Border(wxALL, FromDIP(3)));
+
+    sbNbr11301->Add(fgNbr, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT|wxTOP, FromDIP(4)));
+
+    auto* nbrOptionsSizer = new wxBoxSizer(wxHORIZONTAL);
 
     m_chkCustomShieldTemp = new wxCheckBox(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Fixar Temp. da Blindagem [°C]:"));
     m_chkCustomShieldTemp->SetToolTip(
     "Se desmarcado, calcula automaticamente T_blind = T_amb + 0.75*(T_op - T_amb) conforme NBR 11301. Marque para informar valor fixo.");
-    fgNbr->Add(m_chkCustomShieldTemp, wxSizerFlags().CenterVertical().Border(wxALL));
+    nbrOptionsSizer->Add(m_chkCustomShieldTemp, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtShieldTemp = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "70.0");
+    m_txtShieldTemp = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "70.0", wxDefaultPosition, numBoxSize);
+    m_txtShieldTemp->SetMinSize(numBoxSize);
     m_txtShieldTemp->SetToolTip(
     wxString::FromUTF8("Temperatura de operação da blindagem metálica em °C (usada quando a opção ao lado está marcada)."));
-    fgNbr->Add(m_txtShieldTemp, wxSizerFlags().Expand().Border(wxALL));
+    nbrOptionsSizer->Add(m_txtShieldTemp, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(18)));
 
     m_chkForceWd = new wxCheckBox(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Forçar Perdas Dielétricas Wd"));
     m_chkForceWd->SetToolTip(
     wxString::FromUTF8("Pela NBR 11301 Seção 6.1, perdas dielétricas Wd são consideradas automaticamente para U0 >= 127 kV. Marque para incluí-las também em média tensão."));
-    fgNbr->Add(m_chkForceWd, wxSizerFlags().CenterVertical().Border(wxALL));
-
-    lblSpNbr1 = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, wxEmptyString);
-    fgNbr->Add(lblSpNbr1, wxSizerFlags().Border(wxALL));
+    nbrOptionsSizer->Add(m_chkForceWd, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(18)));
 
     m_chkOverrideThermal = new wxCheckBox(sbNbr11301->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Sobrescrever T1, T3, T4, λ1"));
     m_chkOverrideThermal->SetToolTip(
     wxString::FromUTF8("Se marcado, ignora o cálculo analítico geométrico da NBR 11301 e usa os valores manuais de T1, T3, T4 e lambda1 informados abaixo."));
-    fgNbr->Add(m_chkOverrideThermal, wxSizerFlags().CenterVertical().Border(wxALL));
+    nbrOptionsSizer->Add(m_chkOverrideThermal, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    lblSpNbr2 = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, wxEmptyString);
-    fgNbr->Add(lblSpNbr2, wxSizerFlags().Border(wxALL));
+    sbNbr11301->Add(nbrOptionsSizer, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT, FromDIP(4)));
+
+    auto* fgNbrManual = new wxFlexGridSizer(6, FromDIP(4), FromDIP(4));
+    {
+        fgNbrManual->AddGrowableCol(1, 1);
+        fgNbrManual->AddGrowableCol(3, 1);
+        fgNbrManual->AddGrowableCol(5, 1);
+    }
 
     lblManT1 = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, wxString::FromUTF8("T1 Manual [K·m/W]:"));
-    fgNbr->Add(lblManT1, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbrManual->Add(lblManT1, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtManualT1 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.50");
+    m_txtManualT1 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.50", wxDefaultPosition, numBoxSize);
+    m_txtManualT1->SetMinSize(numBoxSize);
     m_txtManualT1->SetToolTip(
     wxString::FromUTF8("Resistência térmica manual da isolação T1 [K.m/W] (usado apenas se Sobrescrever estiver marcado)."));
-    fgNbr->Add(m_txtManualT1, wxSizerFlags().Expand().Border(wxALL));
+    fgNbrManual->Add(m_txtManualT1, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblManT3 = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, wxString::FromUTF8("T3 Manual [K·m/W]:"));
-    fgNbr->Add(lblManT3, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbrManual->Add(lblManT3, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtManualT3 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.15");
+    m_txtManualT3 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.15", wxDefaultPosition, numBoxSize);
+    m_txtManualT3->SetMinSize(numBoxSize);
     m_txtManualT3->SetToolTip(
     wxString::FromUTF8("Resistência térmica manual da capa externa T3 [K.m/W] (usado apenas se Sobrescrever estiver marcado)."));
-    fgNbr->Add(m_txtManualT3, wxSizerFlags().Expand().Border(wxALL));
+    fgNbrManual->Add(m_txtManualT3, wxSizerFlags().Expand().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(12)));
 
     lblManT4 = new wxStaticText(sbNbr11301->GetStaticBox(), wxID_ANY, wxString::FromUTF8("T4 Manual [K·m/W] / λ1:"));
-    fgNbr->Add(lblManT4, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgNbrManual->Add(lblManT4, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
     auto* manT4LambdaSizer = new wxBoxSizer(wxHORIZONTAL);
 
-    m_txtManualT4 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.10");
+    m_txtManualT4 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "1.10", wxDefaultPosition, FromDIP(wxSize(65, -1)));
+    m_txtManualT4->SetMinSize(FromDIP(wxSize(65, -1)));
     m_txtManualT4->SetToolTip(wxString::FromUTF8("Resistência térmica externa manual T4 [K.m/W]."));
-    manT4LambdaSizer->Add(m_txtManualT4, wxSizerFlags(1).Border(wxALL));
+    manT4LambdaSizer->Add(m_txtManualT4, wxSizerFlags(1).Border(wxALL, FromDIP(2)));
 
-    m_txtManualLambda1 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.05");
+    m_txtManualLambda1 = new wxTextCtrl(sbNbr11301->GetStaticBox(), wxID_ANY, "0.05", wxDefaultPosition, FromDIP(wxSize(65, -1)));
+    m_txtManualLambda1->SetMinSize(FromDIP(wxSize(65, -1)));
     m_txtManualLambda1->SetToolTip("Fator manual de perdas na blindagem lambda1 (adimensional).");
-    manT4LambdaSizer->Add(m_txtManualLambda1, wxSizerFlags(1).Border(wxALL));
+    manT4LambdaSizer->Add(m_txtManualLambda1, wxSizerFlags(1).Border(wxALL, FromDIP(2)));
 
-    fgNbr->Add(manT4LambdaSizer, wxSizerFlags().Expand().Border(wxALL));
+    fgNbrManual->Add(manT4LambdaSizer, wxSizerFlags().Expand().Border(wxALL, FromDIP(2)));
 
-    sbNbr11301->Add(fgNbr, wxSizerFlags().Expand().Border(wxALL));
+    sbNbr11301->Add(fgNbrManual, wxSizerFlags().Expand().Border(wxLEFT|wxRIGHT|wxBOTTOM, FromDIP(4)));
 
     thermalPageSizer->Add(sbNbr11301, wxSizerFlags().Expand().Border(wxALL));
 
     auto* sbShortCircuit = new wxStaticBoxSizer(wxVERTICAL, m_pageThermal,
         wxString::FromUTF8("Suportabilidade Térmica de Curto-Circuito (IEC 60724 Adiabático e IEC 60949 Não-Adiabático)"));
 
-    auto* fgSC = new wxFlexGridSizer(4, 8, 10);
+    auto* fgSC = new wxFlexGridSizer(4, FromDIP(4), FromDIP(6));
     {
-        fgSC->AddGrowableCol(1);
-        fgSC->AddGrowableCol(3);
+        fgSC->AddGrowableCol(3, 1);
     }
 
     lblFaultT = new wxStaticText(sbShortCircuit->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Duração da Falta t_cc [s]:"));
-    fgSC->Add(lblFaultT, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSC->Add(lblFaultT, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    m_txtFaultTime = new wxTextCtrl(sbShortCircuit->GetStaticBox(), wxID_ANY, "0.50");
+    m_txtFaultTime = new wxTextCtrl(sbShortCircuit->GetStaticBox(), wxID_ANY, "0.50", wxDefaultPosition, numBoxSize);
+    m_txtFaultTime->SetMinSize(numBoxSize);
     m_txtFaultTime->SetToolTip(
     wxString::FromUTF8("Tempo total de atuação da proteção / eliminação do curto-circuito em segundos [s] (típico: 0.1 a 3.0 s; padrão = 0.5 s)."));
-    fgSC->Add(m_txtFaultTime, wxSizerFlags().Expand().Border(wxALL));
+    fgSC->Add(m_txtFaultTime, wxSizerFlags().CenterVertical().Border(wxLEFT|wxTOP|wxBOTTOM, FromDIP(3)).Border(wxRIGHT, FromDIP(18)));
 
     lblScInfoTitle = new wxStaticText(sbShortCircuit->GetStaticBox(), wxID_ANY,
         wxString::FromUTF8("Escopo do Cálculo:"));
-    fgSC->Add(lblScInfoTitle, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSC->Add(lblScInfoTitle, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
     lblScInfoDesc = new wxStaticText(sbShortCircuit->GetStaticBox(), wxID_ANY,
         "Calcula Icc do Condutor e da Blindagem partindo de T_amb e de T_projeto (mais Icc de 1,0 s).");
-    fgSC->Add(lblScInfoDesc, wxSizerFlags().CenterVertical().Border(wxALL));
+    fgSC->Add(lblScInfoDesc, wxSizerFlags().CenterVertical().Border(wxALL, FromDIP(3)));
 
-    sbShortCircuit->Add(fgSC, wxSizerFlags().Expand().Border(wxALL));
+    sbShortCircuit->Add(fgSC, wxSizerFlags().Expand().Border(wxALL, FromDIP(4)));
 
     thermalPageSizer->Add(sbShortCircuit, wxSizerFlags().Expand().Border(wxALL));
     m_pageThermal->SetSizerAndFit(thermalPageSizer);
@@ -496,7 +540,8 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
     auto* sbResGrid = new wxStaticBoxSizer(wxVERTICAL, m_pageResults,
         wxString::FromUTF8("Quadro Resumo de Parâmetros por Circuito (Sem Kron vs. Com Kron) e Capacidades por Condutor"));
 
-    m_gridSummaryResults = new wxGrid(sbResGrid->GetStaticBox(), wxID_ANY, wxDefaultPosition, wxSize(-1, 130));
+    m_gridSummaryResults = new wxGrid(sbResGrid->GetStaticBox(), wxID_ANY, wxDefaultPosition, FromDIP(wxSize(-1, 130)));
+    m_gridSummaryResults->SetMinSize(FromDIP(wxSize(450, 120)));
     {
         m_gridSummaryResults->CreateGrid(2, 12);
         m_gridSummaryResults->EnableDragGridSize(false);
@@ -517,6 +562,7 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
 
     m_txtReport = new wxTextCtrl(sbReportText->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize,
         wxTE_MULTILINE|wxTE_READONLY|wxHSCROLL|wxTE_RICH2);
+    m_txtReport->SetMinSize(FromDIP(wxSize(450, 160)));
     sbReportText->Add(m_txtReport, wxSizerFlags(1).Expand().Border(wxALL));
 
     resPageSizer->Add(sbReportText, wxSizerFlags(1).Expand().Border(wxALL));
@@ -524,17 +570,17 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
 
     auto* bottomActionSizer = new wxBoxSizer(wxHORIZONTAL);
 
-    m_btnCalculate = new wxButton(this, wxID_ANY, wxString::FromUTF8("Calcular Parâmetros e Ampacidade"));
+    m_btnCalculate = new wxButton(m_scrollMain, wxID_ANY, wxString::FromUTF8("Calcular Parâmetros e Ampacidade"));
     m_btnCalculate->SetToolTip(
     wxString::FromUTF8("Executa toda a modelagem eletromagnética (Sem Kron e Com Kron), térmica de ampacidade e curto-circuito, exibindo o relatório completo."));
     bottomActionSizer->Add(m_btnCalculate, wxSizerFlags().Border(wxALL));
 
-    m_btnOpenCatalog = new wxButton(this, wxID_ANY, wxString::FromUTF8("Catálogo de Cabos..."));
+    m_btnOpenCatalog = new wxButton(m_scrollMain, wxID_ANY, wxString::FromUTF8("Catálogo de Cabos..."));
     m_btnOpenCatalog->SetToolTip(
     wxString::FromUTF8("Abre o gerenciador dos catálogos CSV de condutores nus, protegidos e isolados subterrâneos."));
     bottomActionSizer->Add(m_btnOpenCatalog, wxSizerFlags().Border(wxALL));
 
-    m_btnExportCatalog = new wxButton(this, wxID_ANY, "Exportar CSV Unificado...");
+    m_btnExportCatalog = new wxButton(m_scrollMain, wxID_ANY, "Exportar CSV Unificado...");
     m_btnExportCatalog->SetToolTip(
     wxString::FromUTF8("Gera um arquivo CSV único consolidando todos os condutores cadastrados nas 3 famílias."));
     bottomActionSizer->Add(m_btnExportCatalog, wxSizerFlags().Border(wxALL));
@@ -543,26 +589,28 @@ bool MainFrameBase::Create(wxWindow* parent, wxWindowID id, const wxString& titl
 
     bottomActionSizer->Add(spacerBottom, wxSizerFlags(1).Border(wxALL));
 
-    m_btnCopyReport = new wxButton(this, wxID_ANY, wxString::FromUTF8("Copiar Relatório"));
+    m_btnCopyReport = new wxButton(m_scrollMain, wxID_ANY, wxString::FromUTF8("Copiar Relatório"));
     m_btnCopyReport->SetToolTip(
     wxString::FromUTF8("Copia o texto integral do relatório técnico para a área de transferência."));
     bottomActionSizer->Add(m_btnCopyReport, wxSizerFlags().Border(wxALL));
 
-    m_btnSaveReport = new wxButton(this, wxID_ANY, wxString::FromUTF8("Salvar Relatório..."));
+    m_btnSaveReport = new wxButton(m_scrollMain, wxID_ANY, wxString::FromUTF8("Salvar Relatório..."));
     m_btnSaveReport->SetToolTip(wxString::FromUTF8("Salva o relatório técnico completo em arquivo de texto UTF-8."));
     bottomActionSizer->Add(m_btnSaveReport, wxSizerFlags().Border(wxALL));
 
-    m_btnAbout = new wxButton(this, wxID_ANY, "Sobre...");
+    m_btnAbout = new wxButton(m_scrollMain, wxID_ANY, "Sobre...");
     m_btnAbout->SetToolTip(
     wxString::FromUTF8("Exibe informações da versão, autoria e repositório oficial do aplicativo."));
     bottomActionSizer->Add(m_btnAbout, wxSizerFlags().Border(wxALL));
 
-    m_btnExit = new wxButton(this, wxID_ANY, "Sair");
+    m_btnExit = new wxButton(m_scrollMain, wxID_ANY, "Sair");
     m_btnExit->SetToolTip("Encerra o aplicativo.");
     bottomActionSizer->Add(m_btnExit, wxSizerFlags().Border(wxALL));
 
     rootSizer->Add(bottomActionSizer, wxSizerFlags().Expand().Border(wxALL, FromDIP(wxSize(4, -1)).x));
-    SetSizer(rootSizer);
+    m_scrollMain->SetSizer(rootSizer);
+    m_scrollMain->FitInside();
+    SetSizer(frameOuterSizer);
 
     m_statusBar = CreateStatusBar(2);
 

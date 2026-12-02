@@ -128,9 +128,9 @@ MainFrame::MainFrame(wxWindow* parent)
     // 2. Dimensionamento amigável para telas de 14" (ex: 1366x768 ou 1920x1080 com escala 125%/150%)
     int dispIdx = wxDisplay::GetFromWindow(this);
     wxRect clientArea = wxDisplay(dispIdx != wxNOT_FOUND ? dispIdx : 0).GetClientArea();
-    int targetW = std::min(1140, static_cast<int>(clientArea.GetWidth() * 0.93));
-    int targetH = std::min(650, static_cast<int>(clientArea.GetHeight() * 0.90));
-    SetSize(wxSize(std::max(900, targetW), std::max(540, targetH)));
+    int targetW = std::min(FromDIP(1160), static_cast<int>(clientArea.GetWidth() * 0.94));
+    int targetH = std::min(FromDIP(660), static_cast<int>(clientArea.GetHeight() * 0.92));
+    SetSize(wxSize(std::max(FromDIP(720), targetW), std::max(FromDIP(480), targetH)));
     Centre(wxBOTH);
 
     // Configura fonte monoespaçada nítida para o relatório técnico

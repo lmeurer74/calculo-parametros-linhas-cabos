@@ -99,10 +99,6 @@ protected:
     wxStaticText* lblScInfoTitle;
     wxStaticText* lblSoilRhoT;
     wxStaticText* lblSolar;
-    wxStaticText* lblSpNbr1;
-    wxStaticText* lblSpNbr2;
-    wxStaticText* lblSpacer1;
-    wxStaticText* lblSpacer2;
     wxStaticText* lblSpan;
     wxStaticText* lblTamb;
     wxStaticText* lblTgal;
